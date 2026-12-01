@@ -30,17 +30,17 @@ logger: logging.Logger = logging.getLogger(__name__)
 
 def api_status(error: ApiException) -> int | None:
     """The HTTP status that YNAB answered with."""
-    return error.status  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+    return error.status
 
 
 def api_reason(error: ApiException) -> str | None:
     """The HTTP reason phrase that YNAB answered with."""
-    return error.reason  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+    return error.reason
 
 
 def api_body(error: ApiException) -> str | None:
     """The body of YNAB's answer, which holds its error detail as JSON."""
-    return error.body  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+    return error.body
 
 
 def describe_api_error(error: ApiException) -> str:

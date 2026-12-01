@@ -43,8 +43,7 @@ class TimeoutApiClient(ynab.ApiClient):
         _request_timeout: Any = None,
     ) -> RESTResponse:
         """Send one request, with the default timeout unless the call sets one."""
-        # The SDK leaves call_api's parameters unannotated.
-        return super().call_api(  # pyright: ignore[reportUnknownMemberType]
+        return super().call_api(
             method,
             url,
             header_params=header_params,
