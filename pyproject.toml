@@ -25,13 +25,13 @@ dev = [
     "codespell>=2.4.3",
     "loq>=0.2.0",
     "prek>=0.5.11",
-    "pyright>=1.1.414",
     "pytest-asyncio>=1.0.0",
     "pytest-cov>=6.2.1",
     "pytest-env>=1.1.5",
     "pytest-xdist>=3.7.0",
     "pytest>=8.4.0",
     "ruff>=0.12.0",
+    "ty>=1",
 ]
 
 [tool.pytest.ini_options]
@@ -83,9 +83,3 @@ extend-immutable-calls = ["ids.uid", "fastmcp.dependencies.Shared"]
 [tool.codespell]
 # SAV is how banks shorten "savings" in the payee names they send YNAB.
 ignore-words-list = "sav"
-
-[tool.pyright]
-include = ["src", "tests"]
-typeCheckingMode = "strict"
-venvPath = "."
-venv = ".venv"
