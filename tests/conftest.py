@@ -196,6 +196,9 @@ def create_ynab_payee(
         name=name,
         transfer_account_id=kwargs.get("transfer_account_id"),
         deleted=deleted,
+        hidden=kwargs.get("hidden", False),
+        categorization=kwargs.get("categorization", ynab.PayeeCategorization.HISTORY),
+        default_category_id=kwargs.get("default_category_id"),
     )
 
 
