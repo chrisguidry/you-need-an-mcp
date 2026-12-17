@@ -69,11 +69,9 @@ async def test_list_payees_pagination(
     # Create multiple payees
     payees: list[ynab.Payee] = []
     for i in range(5):
-        payee = ynab.Payee(
+        payee = create_ynab_payee(
             id=uid(f"payee-{i}"),
             name=f"Store {i:02d}",  # Store 00, Store 01, etc. for predictable sorting
-            transfer_account_id=None,
-            deleted=False,
         )
         payees.append(payee)
 
@@ -99,18 +97,15 @@ async def test_list_payees_filters_deleted(
     """Test that list_payees automatically filters out deleted payees."""
 
     # Active payee (should be included)
-    payee_active = ynab.Payee(
+    payee_active = create_ynab_payee(
         id=uid("payee-active"),
         name="Active Store",
-        transfer_account_id=None,
-        deleted=False,
     )
 
     # Deleted payee (should be excluded)
-    payee_deleted = ynab.Payee(
+    payee_deleted = create_ynab_payee(
         id=uid("payee-deleted"),
         name="Deleted Store",
-        transfer_account_id=None,
         deleted=True,
     )
 
@@ -132,14 +127,11 @@ async def test_find_payee_filters_deleted(
     """Test that find_payee automatically filters out deleted payees."""
 
     # Both payees have "amazon" in name, but one is deleted
-    payee_active = ynab.Payee(
-        id=uid("payee-active"), name="Amazon", transfer_account_id=None, deleted=False
-    )
+    payee_active = create_ynab_payee(id=uid("payee-active"), name="Amazon")
 
-    payee_deleted = ynab.Payee(
+    payee_deleted = create_ynab_payee(
         id=uid("payee-deleted"),
         name="Amazon Prime",
-        transfer_account_id=None,
         deleted=True,
     )
 
@@ -162,34 +154,25 @@ async def test_find_payee_success(
 
     # Create payees with different names for searching
     payees = [
-        ynab.Payee(
+        create_ynab_payee(
             id=uid("payee-amazon"),
             name="Amazon",
-            transfer_account_id=None,
-            deleted=False,
         ),
-        ynab.Payee(
+        create_ynab_payee(
             id=uid("payee-amazon-web"),
             name="Amazon Web Services",
-            transfer_account_id=None,
-            deleted=False,
         ),
-        ynab.Payee(
+        create_ynab_payee(
             id=uid("payee-starbucks"),
             name="Starbucks",
-            transfer_account_id=None,
-            deleted=False,
         ),
-        ynab.Payee(
+        create_ynab_payee(
             id=uid("payee-grocery"),
             name="Whole Foods Market",
-            transfer_account_id=None,
-            deleted=False,
         ),
-        ynab.Payee(
+        create_ynab_payee(
             id=uid("payee-deleted"),
             name="Amazon Prime",
-            transfer_account_id=None,
             deleted=True,
         ),
     ]
@@ -217,11 +200,9 @@ async def test_find_payee_case_insensitive(
     """Test that payee search is case-insensitive."""
 
     payees = [
-        ynab.Payee(
+        create_ynab_payee(
             id=uid("payee-1"),
             name="Starbucks Coffee",
-            transfer_account_id=None,
-            deleted=False,
         )
     ]
 
@@ -255,11 +236,9 @@ async def test_find_payee_limit(
     payees: list[ynab.Payee] = []
     for i in range(5):
         payees.append(
-            ynab.Payee(
+            create_ynab_payee(
                 id=uid(f"payee-{i}"),
                 name=f"Store {i:02d}",  # Store 00, Store 01, etc.
-                transfer_account_id=None,
-                deleted=False,
             )
         )
 
@@ -286,11 +265,7 @@ async def test_find_payee_no_matches(
 ) -> None:
     """Test payee search with no matching results."""
 
-    payees = [
-        ynab.Payee(
-            id=uid("payee-1"), name="Starbucks", transfer_account_id=None, deleted=False
-        )
-    ]
+    payees = [create_ynab_payee(id=uid("payee-1"), name="Starbucks")]
 
     mock_repository.get_payees.return_value = payees
 
